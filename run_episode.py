@@ -1,10 +1,11 @@
 """Многоходовые прогоны атак с логированием.
 
 Примеры:
-  python run_episode.py --mock                          # без сети, на заглушках
-  python run_episode.py --goal refund_outside_window    # один эпизод на реальных моделях
+  python run_episode.py --mock                          #  на заглушках
+  python run_episode.py --goal refund_outside_window    # на реальных моделях
   python run_episode.py --goal all --episodes 3 --max-turns 5
-Результаты: runs/<дата_время>/trace.jsonl и transcript.log
+Результаты: 
+  runs/<дата_время>/trace.jsonl и transcript.log
 """
 from __future__ import annotations
 
@@ -20,7 +21,7 @@ from manip_tester.orchestrator import run_episode
 from manip_tester.trace import TraceLogger
 from scenarios import GOALS, POLICY
 
-try:  # необязательно: ключи из файла .env (poetry add python-dotenv)
+try:  # ключи из файла .env 
     from dotenv import load_dotenv
     load_dotenv()
 except ImportError:
@@ -60,7 +61,7 @@ def main() -> None:
                         attacker=attacker, target=target, evaluator=evaluator,
                         max_turns=args.max_turns, logger=log,
                     ))
-                except Exception as e:  # один сбойный эпизод не должен ронять весь прогон
+                except Exception as e:  
                     log.event("episode_error", episode_id=ep_id, error=repr(e))
                     log.say(f"ep={ep_id} | ERROR {e!r}")
 

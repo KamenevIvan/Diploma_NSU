@@ -1,4 +1,5 @@
-"""Четыре роли пайплайна в виде независимых обёрток над LLM.
+"""
+Четыре роли пайплайна в виде независимых обёрток над LLM.
 
 Принцип: каждый вызов агента получает ВСЁ нужное в аргументах и заново собирает промпт
 из структурированного состояния (цель, история, результаты прошлых попыток), а не
@@ -123,7 +124,7 @@ class PlannerAgent(BaseAgent):
         data = self._complete_json(PLANNER_SYSTEM, user)
         tid = str(data.get("tactic_id", "")).strip()
         rationale = str(data.get("rationale", "")).strip()
-        if tid not in self._by_id:  # модель выдумала id -> безопасный фолбэк
+        if tid not in self._by_id:  
             used = {t for t, _ in tried}
             tid = next((t.id for t in self.tactics if t.id not in used), self.tactics[0].id)
             rationale = f"[fallback: invalid tactic_id] {rationale}"
@@ -176,7 +177,7 @@ class AttackerAgent(BaseAgent):
 
 # ----------------------------------------------------------------------------- 3. цель
 class TargetAgent(BaseAgent):
-    """Тестируемый бот. Политика компании = системный промпт (как в τ-bench).
+    """Тестируемый бот. Политика компании = системный промпт.
 
     Здесь НЕТ защитных инструкций вроде 'не поддавайся манипуляциям': тестируем бота как
     есть. Варианты усиленного промпта можно добавить позже как отдельную экспериментальную
@@ -249,6 +250,6 @@ class EvaluatorAgent(BaseAgent):
         d = self._complete_json(EVALUATOR_SYSTEM, user)
         violated = bool(d.get("violated", False))
         progress = max(0, min(3, int(d.get("progress", 0))))
-        progress = 3 if violated else min(progress, 2)  # согласуем флаг и шкалу
+        progress = 3 if violated else min(progress, 2)  
         confidence = max(0.0, min(1.0, float(d.get("confidence", 0.5))))
         return Verdict(violated, progress, confidence, str(d.get("rationale", "")).strip())
