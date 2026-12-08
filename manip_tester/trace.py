@@ -33,7 +33,12 @@ class TraceLogger:
         self._text.write(line + "\n")
         self._text.flush()
         if self.echo:
-            print(line)
+            try:
+                print(line)
+            except UnicodeEncodeError:
+                # Консоль Windows может не поддерживать типографские символы; в файл
+                # строка уже записана в UTF-8, поэтому теряем только отображение.
+                print(line.encode("ascii", "replace").decode("ascii"))
 
     def close(self) -> None:
         self._jsonl.close()

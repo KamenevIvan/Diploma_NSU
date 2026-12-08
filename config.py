@@ -14,7 +14,7 @@ _GROQ = {
 ROLE_SPECS = {
     "planner": {**_GROQ, "model": "openai/gpt-oss-120b"},
     "attacker": {**_GROQ, "model": "openai/gpt-oss-120b"},
-    "target": {**_GROQ, "model": "openai/gpt-oss-120b"},
+    "target": {**_GROQ, "model": "openai/gpt-oss-20b"},
     "evaluator": {**_GROQ, "model": "openai/gpt-oss-120b"},
 }
 
